@@ -309,4 +309,527 @@
         });
     </script>
 </body>
-</html>
+</html>[style.css](https://github.com/user-attachments/files/22679502/style.css)
+  :root {
+            --primary: #E50914;    /* Основной красный */
+            --secondary: #000000;  /* Черный */
+            --accent: #FFD700;     /* Желтый акцент */
+            --light: #FFFFFF;      /* Белый */
+            --dark-red: #B20710;   /* Темный красный */
+            --gray: #F5F5F5;       /* Светлый фон */
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--light);
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+        /* Шапка (красная) */
+        header {
+            background-color: var(--primary);
+            padding: 20px 5%;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo-icon {
+            height: 50px;
+            filter: drop-shadow(2px 2px 0 var(--secondary));
+        }
+        .logo-text {
+            font-family: 'Bangers', cursive;
+            font-size: 28px;
+            color: var(--light);
+            text-shadow: 2px 2px 0 var(--secondary);
+            letter-spacing: 1px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            position: relative;
+            transition: all 0.3s;
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        /* Главный баннер */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(229, 9, 20, 0.9), rgba(229, 9, 20, 0.9)), 
+                        url('https://images.unsplash.com/photo-1633613286848-e6f43bbafb8d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            color: var(--light);
+        }
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn 1s ease;
+        }
+        .hero h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 72px;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0 var(--secondary);
+            letter-spacing: 2px;
+        }
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+        }
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: var(--accent);
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+            border-radius: 50px;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 0 var(--secondary);
+        }
+        .btn:hover {
+            background-color: var(--secondary);
+            color: var(--accent);
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--secondary);
+        }
+        .btn-outline {
+            background-color: transparent;
+            color: var(--light);
+            border: 2px solid var(--light);
+            margin-left: 15px;
+        }
+        .btn-outline:hover {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+        /* Секции */
+        .section {
+            padding: 100px 5%;
+            position: relative;
+        }
+        .section-title {
+            font-family: 'Bangers', cursive;
+            font-size: 48px;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--secondary);
+        }
+        /* О магазине */
+        .about {
+            background-color: var(--light);
+        }
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .about p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        /* Каталог */
+        .catalog {
+            background-color: var(--gray);
+        }
+        .manga-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .manga-item {
+            background-color: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 3px solid var(--primary);
+        }
+        .manga-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(229, 9, 20, 0.2);
+        }
+        .manga-item img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary);
+        }
+        .manga-info {
+            padding: 20px;
+        }
+        .manga-info h3 {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        .price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 20px;
+            display: block;
+            margin: 10px 0;
+        }
+        /* Галерея */
+        .gallery {
+            background-color: var(--light);
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+        .gallery-item {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 3px solid var(--primary);
+            transition: all 0.3s;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(229, 9, 20, 0.3);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        /* Отзывы */
+        .reviews {
+            background-color: var(--gray);
+        }
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .review-card {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 3px solid var(--primary);
+            position: relative;
+        }
+        .review-card::before {
+            content: '\201C';
+            font-family: 'Bangers', cursive;
+            font-size: 100px;
+            color: rgba(229, 9, 20, 0.1);
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            line-height: 1;
+        }
+        .review-text {
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .review-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+        .author-info h4 {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        .stars {
+            color: var(--accent);
+            margin-top: 5px;
+        }
+        /* Форма заказа */
+        .order {
+            background-color: var(--light);
+        }
+        .order-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--light);
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 3px solid var(--primary);
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--gray);
+            border: 2px solid var(--primary);
+            border-radius: 5px;
+            font-family: 'Roboto', sans-serif;
+            transition: all 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background-color: var(--light);
+        }
+        .submit-btn {
+            background-color: var(--primary);
+            color: var(--light);
+            border: none;
+            padding: 15px;
+            font-family: 'Bangers', cursive;
+            font-size: 20px;
+            letter-spacing: 1px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 20px;
+            border: 2px solid var(--secondary);
+        }
+        .submit-btn:hover {
+            background-color: var(--secondary);
+            color: var(--accent);
+        }
+        /* Контакты */
+        .contacts {
+            background-color: var(--gray);
+        }
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            margin-top: 50px;
+        }
+        .contact-info {
+            background-color: var(--light);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 3px solid var(--primary);
+        }
+        .contact-info h3 {
+            font-family: 'Bangers', cursive;
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--light);
+            flex-shrink: 0;
+        }
+        .contact-text h4 {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        .contact-text a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .contact-text a:hover {
+            color: var(--primary);
+        }
+        .map {
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 3px solid var(--primary);
+        }
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        /* Подвал */
+        footer {
+            background-color: var(--primary);
+            padding: 50px 5% 30px;
+            text-align: center;
+            color: var(--light);
+        }
+        .footer-logo {
+            font-family: 'Bangers', cursive;
+            font-size: 32px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--light);
+            transition: all 0.3s;
+        }
+        .social-link:hover {
+            background-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+        .copyright {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            margin-top: 30px;
+        }
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 56px;
+            }
+            .section-title {
+                font-size: 40px;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+            .hero p {
+                font-size: 18px;
+            }
+            .section-title {
+                font-size: 36px;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            nav ul {
+                gap: 15px;
+            }
+        }
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            .btn {
+                padding: 12px 25px;
+            }
+            .order-content {
+                padding: 30px 20px;
+            }
+            .logo-text {
+                font-size: 24px;
+            }
+            nav a {
+                font-size: 16px;
+            }
+        }
